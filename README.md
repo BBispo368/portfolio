@@ -2,7 +2,7 @@
 
 Portfólio de **Breno Bispo**, desenvolvedor full stack e de automação. Reúne 26 projetos entre sistemas internos para empresas, sites para clientes, apps Android e automações, com versões em português e inglês.
 
-**[Ver o site →](https://bbispo368.github.io/portfolio/)**
+**[Ver o site →](https://bbispotech.web.app/)**
 
 ![Prévia do portfólio](assets/img/og.jpg)
 
@@ -23,9 +23,9 @@ Portfólio de **Breno Bispo**, desenvolvedor full stack e de automação. Reúne
 |---|---|
 | Estrutura e estilo | HTML e CSS, com variáveis CSS para os temas |
 | Comportamento | JavaScript sem frameworks |
-| Tipografia | [Geist](https://vercel.com/font), via Google Fonts |
+| Tipografia | [Archivo](https://fonts.google.com/specimen/Archivo), via Google Fonts |
 | Ícones das ferramentas | [Simple Icons](https://simpleicons.org) |
-| Hospedagem | GitHub Pages |
+| Hospedagem | Firebase Hosting |
 
 ## Rodando localmente
 
@@ -78,20 +78,24 @@ Os números da seção "Sobre" e a lista de ferramentas são calculados a partir
 
 ## Publicação
 
-O site é publicado pelo GitHub Pages a partir da branch `main`. Para publicar uma cópia:
+O site é publicado no Firebase Hosting, no projeto `bbispotech`. O envio é manual, a partir da raiz do repositório:
 
-1. Em **Settings → Pages**, escolha a branch `main` e a pasta raiz (`/ (root)`).
+```bash
+firebase deploy --only hosting
+```
+
+O `firebase.json` define o que fica fora da publicação. Para publicar uma cópia:
+
+1. Troque o projeto em `.firebaserc` e o campo `site` em `firebase.json`.
 2. Atualize o endereço do site em `index.html` (`canonical`, `hreflang` e `og:*`), em `sitemap.xml` e em `robots.txt`.
-
-Os buscadores só leem o `robots.txt` na raiz do domínio. Num endereço como `usuario.github.io/portfolio/`, envie o `sitemap.xml` pelo Google Search Console.
 
 ## Créditos
 
 - Ícones: [Simple Icons](https://simpleicons.org), sob licença CC0. As marcas pertencem aos seus donos.
-- Fonte: [Geist](https://vercel.com/font), da Vercel, sob a SIL Open Font License.
+- Fonte: [Archivo](https://fonts.google.com/specimen/Archivo), da Omnibus-Type, sob a SIL Open Font License.
 
 ## Contato
 
-- **Site:** [bbispo368.github.io/portfolio](https://bbispo368.github.io/portfolio/)
+- **Site:** [bbispotech.web.app](https://bbispotech.web.app/)
 - **LinkedIn:** [breno-bispo-5745411a8](https://www.linkedin.com/in/breno-bispo-5745411a8)
 - **GitHub:** [@BBispo368](https://github.com/BBispo368)

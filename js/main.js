@@ -99,7 +99,7 @@
       .map((s) => {
         const examples = s.projects.map((id) => P.find((p) => p.id === id)).filter(Boolean).map(tr);
         return `<article><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${
-          examples.length ? `<p class="examples"><span>${esc(t.examples)}</span>${examples.map((p) => `<button type="button" data-open="${p.id}">${esc(p.title)}</button>`).join("")}</p>` : ""
+          examples.length ? `<div class="examples"><span>${esc(t.examples)}</span><ul>${examples.map((p) => `<li><button type="button" data-open="${p.id}">${esc(p.title)}</button></li>`).join("")}</ul></div>` : ""
         }</article>`;
       })
       .join("");
@@ -141,9 +141,14 @@
       C.github && ["GitHub", short(C.github), t.channels.github, C.github],
     ].filter(Boolean);
     const external = (href) => (href.startsWith("http") ? ' target="_blank" rel="noopener"' : "");
-    $("#contactActions").innerHTML = items
-      .map(([name, value, hint, href]) => `<a class="channel" href="${esc(href)}"${external(href)}><span class="channel-name">${esc(name)}</span><span class="channel-value">${esc(value)}</span><span class="channel-hint">${esc(hint)}</span></a>`)
-      .join("");
+    // O primeiro canal é a ação principal; os demais ficam numa lista
+    const [main, ...rest] = items;
+    $("#contactActions").innerHTML = main
+      ? `<div class="contact-main"><a class="btn btn-accent" href="${esc(main[3])}"${external(main[3])}>${esc(main[0])} ${esc(main[1])}</a><span>${esc(main[2])}</span></div>
+        <ul class="channels">${rest
+          .map(([name, value, hint, href]) => `<li><a href="${esc(href)}"${external(href)}><strong>${esc(name)}</strong><span class="value">${esc(value)}</span><span class="hint">${esc(hint)}</span></a></li>`)
+          .join("")}</ul>`
+      : "";
     $("#footerContact").innerHTML = items.map(([name, , , href]) => `<li><a href="${esc(href)}"${external(href)}>${esc(name)}</a></li>`).join("");
   }
 
@@ -155,21 +160,19 @@
   const others = techs.filter(([t, n]) => n > 1 && !featured.some((x) => x.name === t));
   function renderTools() {
     const t = T().stack;
-    const count = (n) => fill(n === 1 ? t.project : t.projects, { n });
+    const count = (n) => esc(fill(n === 1 ? t.project : t.projects, { n })).replace(/ (.+)/, '<span class="unit"> $1</span>');
     $("#tools").innerHTML = Object.keys(t.groups)
       .map((g) => {
         const items = featured.filter((x) => x.group === g);
         if (!items.length) return "";
         return `<div class="tool-group"><h3>${esc(t.groups[g])}</h3><ul>${items
-          .map((x) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${esc(x.icon)}"/></svg><span>${esc(x.name)}</span><span class="n">${esc(count(techCount[x.name]))}</span></li>`)
+          .map((x) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${esc(x.icon)}"/></svg><span>${esc(x.name)}</span><span class="n">${count(techCount[x.name])}</span></li>`)
           .join("")}</ul></div>`;
       })
       .join("");
     const rest = techs.length - featured.length - others.length;
     $("#toolsMore").innerHTML =
-      `<span class="label">${esc(t.also)}</span>` +
-      others.map(([x]) => `<span>${esc(x)}</span>`).join("") +
-      (rest ? `<span class="more">${esc(fill(t.more, { n: rest }))}</span>` : "");
+      `<strong>${esc(t.also)}</strong> ${esc(others.map(([x]) => x).join(", "))}` + (rest ? ` ${esc(fill(t.more, { n: rest }))}` : "");
   }
 
   // ───────── Filtros
@@ -232,7 +235,7 @@
         const cover = big && p.images && p.images[0];
         return `
         <button type="button" class="tile${size}${cover ? " has-shot" : ""}" data-id="${p.id}">
-          <span class="tile-top"><span>${esc(c[p.category])}</span>${big ? `<span class="flag">${esc(t.featured)}</span>` : ""}</span>
+          <span class="tile-top"><span>${esc(c[p.category])}</span></span>
           ${cover ? `<span class="shot"><img src="${esc(cover)}" alt="" loading="lazy" /></span>` : big ? ART[p.category] : ""}
           <h3>${esc(p.title)}</h3>
           <p class="sum">${esc(p.summary)}</p>
