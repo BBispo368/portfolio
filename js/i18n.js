@@ -3,16 +3,28 @@
 window.I18N = {
   pt: {
     meta: {
-      title: "Breno Bispo · Desenvolvedor full stack e de automação",
-      description: "Sistemas web, apps Android e automações sob medida para empresas e clientes.",
+      title: "BBispo Tech · Sites, sistemas e automações | Breno Bispo",
+      description: "BBispo Tech: sites, sistemas web, apps Android e automações sob medida para pequenas empresas. Desenvolvidos por Breno Bispo.",
     },
-    nav: { work: "Projetos", process: "Como trabalho", about: "Sobre", contact: "Contato", theme: "Alternar tema claro/escuro", lang: "Idioma", skip: "Ir para os projetos" },
+    nav: { models: "Modelos", work: "Projetos", process: "Como trabalho", about: "Sobre", contact: "Contato", theme: "Alternar tema claro/escuro", lang: "Idioma", skip: "Ir para os projetos" },
     hero: {
       role: "Desenvolvedor full stack e de automação",
       statement: "Crio sistemas, apps e automações que tiram empresas da planilha e do papel.",
-      status: "Disponível para projetos e vagas",
+      status: "Disponível para novos projetos",
       ctaContact: "Falar comigo",
-      ctaWork: "Ver projetos",
+      ctaModels: "Ver modelos",
+    },
+    // Cada id é o nome da pasta em modelos/ e sistemas/ e o começo do nome das imagens em img/
+    models: {
+      title: "Modelos para abrir e mexer",
+      intro: "Exemplos com dados fictícios, feitos por mim para mostrar como fica. O seu sai com a sua marca e do jeito que você trabalha.",
+      openSite: "Abrir o site",
+      openSystem: "Abrir o sistema",
+      items: [
+        { id: "lanchonete", title: "Lanchonete", text: "O cliente monta o pedido no site. Você acompanha a cozinha e o caixa do dia.", altSystem: "Sistema da lanchonete com os pedidos separados por etapa", altSite: "Site da lanchonete no celular" },
+        { id: "oficina", title: "Oficina", text: "O cliente conta o que o carro tem. Você controla etapa, orçamento e entrega.", altSystem: "Sistema da oficina com os carros separados por etapa", altSite: "Site da oficina no celular" },
+        { id: "consultorio", title: "Consultório", text: "O paciente pede horário pelo site. A agenda não deixa marcar dois no mesmo horário.", altSystem: "Agenda do consultório com os horários de cada profissional", altSite: "Site do consultório no celular" },
+      ],
     },
     work: {
       title: "Projetos",
@@ -61,13 +73,11 @@ window.I18N = {
       groups: { web: "Web", data: "Back-end e dados", mobile: "Mobile", auto: "Desktop e automação" },
       project: "1 projeto",
       projects: "{n} projetos",
-      also: "Também uso",
-      more: "e mais {n} usadas em projetos pontuais",
     },
     about: {
       title: "Sobre",
       cv: "Baixar currículo",
-      stats: { projects: "projetos no portfólio", internal: "projetos de uso interno", clients: "projetos para clientes", tools: "tecnologias usadas" },
+      stats: { projects: "projetos no portfólio", internal: "projetos de uso interno", clients: "projetos para clientes" },
       text: [
         "Sou desenvolvedor full stack e trabalho de ponta a ponta: levanto o problema com quem usa, desenho a solução, desenvolvo, publico e dou suporte.",
         "A maior parte do que construí roda numa operação industrial de verdade: ordens de serviço, compras, fluxo de caixa, painéis de TV na oficina e checklists de veículos. Também faço sites para clientes, apps Android offline e automações em Python e AutoHotkey.",
@@ -85,7 +95,7 @@ window.I18N = {
     },
     contact: {
       title: "Tem um processo travando sua equipe?",
-      text: "Me conte o problema. Respondo com perguntas e uma proposta inicial. Também estou aberto a vagas como desenvolvedor.",
+      text: "Me conte o problema. Respondo com perguntas e uma proposta inicial.",
       channels: { whatsapp: "Resposta mais rápida", email: "Para propostas e materiais", linkedin: "Trajetória profissional", github: "Código dos projetos públicos" },
       mailSubject: "Novo projeto",
     },
@@ -94,16 +104,27 @@ window.I18N = {
 
   en: {
     meta: {
-      title: "Breno Bispo · Full stack and automation developer",
-      description: "Custom web systems, Android apps and automations for companies and clients.",
+      title: "BBispo Tech · Websites, systems and automations | Breno Bispo",
+      description: "BBispo Tech: custom websites, web systems, Android apps and automations for small businesses. Built by Breno Bispo.",
     },
-    nav: { work: "Work", process: "How I work", about: "About", contact: "Contact", theme: "Toggle light/dark theme", lang: "Language", skip: "Skip to projects" },
+    nav: { models: "Demos", work: "Work", process: "How I work", about: "About", contact: "Contact", theme: "Toggle light/dark theme", lang: "Language", skip: "Skip to projects" },
     hero: {
       role: "Full stack and automation developer",
       statement: "I build systems, apps and automations that move companies off spreadsheets and paper.",
-      status: "Available for projects and roles",
+      status: "Available for new projects",
       ctaContact: "Get in touch",
-      ctaWork: "See projects",
+      ctaModels: "See demos",
+    },
+    models: {
+      title: "Demos to open and try",
+      intro: "Examples with made-up data, built by me to show what it can look like. Yours comes with your brand and works the way you do.",
+      openSite: "Open website",
+      openSystem: "Open system",
+      items: [
+        { id: "lanchonete", title: "Snack bar", text: "Customers build their order on the website. You keep track of the kitchen and the day's sales.", altSystem: "Snack bar system with orders grouped by stage", altSite: "Snack bar website on a phone" },
+        { id: "oficina", title: "Auto repair shop", text: "Customers describe what's wrong with the car. You manage stages, quotes and delivery.", altSystem: "Repair shop system with cars grouped by stage", altSite: "Repair shop website on a phone" },
+        { id: "consultorio", title: "Health clinic", text: "Patients request a time on the website. The schedule won't let two people book the same slot.", altSystem: "Clinic schedule with each professional's time slots", altSite: "Clinic website on a phone" },
+      ],
     },
     work: {
       title: "Work",
@@ -152,13 +173,11 @@ window.I18N = {
       groups: { web: "Web", data: "Back end and data", mobile: "Mobile", auto: "Desktop and automation" },
       project: "1 project",
       projects: "{n} projects",
-      also: "Also used",
-      more: "plus {n} more used in single projects",
     },
     about: {
       title: "About",
       cv: "Download résumé",
-      stats: { projects: "projects in the portfolio", internal: "in-house projects", clients: "client projects", tools: "technologies used" },
+      stats: { projects: "projects in the portfolio", internal: "in-house projects", clients: "client projects" },
       text: [
         "I'm a full stack developer who works end to end: I map the problem with the people who live it, design the solution, build it, ship it and support it.",
         "Most of what I've built runs in a real industrial operation: work orders, purchasing, cash flow, shop-floor TV boards and vehicle checklists. I also build websites for clients, offline Android apps and automations in Python and AutoHotkey.",
@@ -176,7 +195,7 @@ window.I18N = {
     },
     contact: {
       title: "Is a process holding your team back?",
-      text: "Tell me about the problem. I'll reply with questions and an initial proposal. I'm also open to developer roles.",
+      text: "Tell me about the problem. I'll reply with questions and an initial proposal.",
       channels: { whatsapp: "Fastest reply", email: "For proposals and materials", linkedin: "Career history", github: "Code for public projects" },
       mailSubject: "New project",
     },

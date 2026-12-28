@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de oficina</title>
+<meta name="claude:search" content="Sistema de demonstração para oficina mecânica controlar ordens de serviço. A pessoa acompanha cada carro por etapa, monta o orçamento, avisa o cliente pelo WhatsApp e vê o que já foi entregue. Visual azul com placas de carro. Quadro kanban de OS com dados fictícios.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Cores do sistema: mude aqui para a identidade do cliente */
+:root{color-scheme:light;--azul:#1546c4;--escuro:#0b2266;--verm:#d92a20;--amar:#ffd23c;--ink:#0d1530;--linha:#cbd3e6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;line-height:1.05;margin:0}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:2px solid var(--linha);border-radius:5px;background:#fff;color:var(--ink);font-size:16px}
+.b{min-height:46px;padding:9px 18px;border:0;border-radius:5px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.b.verm{background:var(--verm)}.b.claro{background:#e4e9f6;color:var(--ink)}
+.b:hover{filter:brightness(.93)}
+:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{background:var(--escuro);color:#fff;padding:16px max(16px,2.5vw);display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.topo h1{font-size:30px}
+.topo nav{display:flex;gap:4px}
+.topo nav button{min-height:44px;padding:8px 14px;border:0;border-radius:5px;background:none;color:#fff;font-weight:600}
+.topo nav button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.topo input{flex:1 1 200px;max-width:340px;border-color:#fff;margin-left:auto}
+.resumo{background:var(--azul);color:#fff;padding:14px max(16px,2.5vw);font-size:19px}
+.resumo b{font-family:'Barlow Condensed',sans-serif;font-size:27px}
+</style>
+<header class="topo">
+  <h1>Oficina Modelo</h1>
+  <nav><button type="button" id="aba-patio" aria-pressed="true">Na oficina</button><button type="button" id="aba-hist" aria-pressed="false">Entregues</button></nav>
+  <input id="busca" type="search" placeholder="Buscar placa, carro ou cliente" aria-label="Buscar">
+  <button class="b verm" type="button" id="nova">Nova ordem</button>
+</header>
+<p class="resumo" id="resumo"></p>
+
+<style>
+.quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;min-height:calc(100vh - 190px)}
+.col{padding:18px 14px 28px;border-right:2px solid var(--linha)}
+.col:first-child{padding-left:max(16px,2.5vw)}.col:last-child{border:0;padding-right:max(16px,2.5vw)}
+.col>header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px}
+.col h2{font-size:25px}.col header span{font-weight:600;white-space:nowrap}
+.os{background:#eef2fb;border-radius:7px;padding:14px;margin-bottom:12px;display:grid;gap:9px}
+.col:nth-child(2) .os{background:var(--amar)}
+.os .cima{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.placa{display:inline-block;border:2px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);overflow:hidden;text-align:center;font:800 21px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.placa i{display:block;background:#0b3aa8;color:#fff;font:700 9px/1 Barlow,sans-serif;padding:3px 0}.placa span{display:block;padding:4px 9px 5px}
+.os h3{font-size:23px}.os .dias{font-weight:600;font-size:14px}
+.os .pe{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.os .acoes{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px}
+.os .b{padding-inline:12px;min-height:44px;line-height:1.15}
+.vazio{color:#55607f;padding:14px 0}
+@media(max-width:1000px){.quadro{grid-template-columns:repeat(2,minmax(0,1fr))}.col:nth-child(2){border:0;padding-right:max(16px,2.5vw)}.col:nth-child(3){padding-left:max(16px,2.5vw)}}
+@media(max-width:620px){.quadro{grid-template-columns:minmax(0,1fr)}.col{border:0;border-bottom:2px solid var(--linha);padding-inline:16px!important}}
+.hist{padding:22px max(16px,2.5vw);overflow-x:auto}
+.hist table{width:100%;border-collapse:collapse}.hist th{text-align:left;border-bottom:3px solid var(--ink)}.hist td,.hist th{padding:12px 10px 12px 0}.hist td{border-bottom:1px solid var(--linha)}
+.hist td:last-child,.hist th:last-child{text-align:right;white-space:nowrap;padding-right:0}
+.hist button{border:0;background:none;padding:6px 0;min-height:44px}
+.nota{padding:14px max(16px,2.5vw) 26px;color:#55607f;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.nota button{border:0;background:none;text-decoration:underline;min-height:44px;color:inherit}
+</style>
+<main id="tela"></main>
+<footer class="nota"><span>Demonstração com dados fictícios, salvos só neste navegador. Feito por B.Bispo Tech.</span><button type="button" id="zerar">Voltar ao exemplo inicial</button></footer>
+
+<style>
+dialog{border:0;border-radius:10px;padding:0;width:min(760px,calc(100% - 20px));max-height:94vh;color:var(--ink);background:#fff}
+dialog::backdrop{background:#0b2266b8}
+#form{padding:24px;display:grid;gap:18px}
+#form h2{font-size:32px}
+.campos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.campos label{display:grid;gap:5px;font-weight:600;grid-column:span 2}.campos .g3{grid-column:span 3}.campos .g6{grid-column:1/-1}
+textarea{min-height:70px;resize:vertical}
+.itens{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:130px minmax(0,1fr) 70px 110px 46px;gap:8px}
+.it button{border:0;border-radius:5px;background:#e4e9f6;font-size:22px;line-height:1}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--escuro);color:#fff;border-radius:6px;padding:12px 16px}
+.total b{font:800 32px/1 'Barlow Condensed',sans-serif}
+.fim{display:flex;flex-wrap:wrap;gap:10px}.fim #apagar{margin-left:auto}
+.erro{color:#a31a11;font-weight:600}
+@media(max-width:620px){#form{padding:18px}.campos label,.campos .g3{grid-column:1/-1}.it{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 46px;padding-bottom:12px;border-bottom:2px solid var(--linha)}.it .d,.it select{grid-column:1/-1}}
+</style>
+<dialog id="janela" aria-labelledby="tit">
+  <form id="form">
+    <h2 id="tit"></h2>
+    <div class="campos">
+      <label for="f-cliente">Cliente<input id="f-cliente" autocomplete="off"></label>
+      <label for="f-zap">WhatsApp com DDD<input id="f-zap" inputmode="tel" autocomplete="off"></label>
+      <label for="f-status">Etapa<select id="f-status"></select></label>
+      <label for="f-carro">Carro e ano<input id="f-carro" autocomplete="off"></label>
+      <label for="f-placa">Placa<input id="f-placa" maxlength="8" autocomplete="off" style="text-transform:uppercase"></label>
+      <label for="f-km">Quilometragem<input id="f-km" inputmode="numeric" autocomplete="off"></label>
+      <label for="f-problema" class="g6">O que o cliente contou<textarea id="f-problema"></textarea></label>
+    </div>
+    <div class="itens"><h3 style="font-size:24px">Orçamento</h3><div class="itens" id="itens"></div><div><button class="b claro" type="button" id="mais">Adicionar peça ou serviço</button></div></div>
+    <div class="total"><span id="parciais"></span><b id="total"></b></div>
+    <p class="erro" id="erro" role="alert" hidden></p>
+    <div class="fim">
+      <button class="b" type="submit">Salvar</button>
+      <a class="b claro" id="avisar" target="_blank" rel="noopener">Avisar no WhatsApp</a>
+      <button class="b claro" type="button" id="fechar">Fechar</button>
+      <button class="b claro" type="button" id="apagar">Excluir</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+  /* ========== 1. AJUDANTES ========== */
+  const $ = id => document.getElementById(id);
+  const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  // Troca < > & " por códigos, para um texto digitado nunca virar código na página
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const DIA = 86400000; // milissegundos em um dia
+
+  /* ========== 2. DADOS ========== */
+  const CHAVE = 'demo-oficina-v1';
+  const ETAPAS = ['Avaliação', 'Esperando aprovação', 'Em serviço', 'Pronto', 'Entregue'];
+  const AVANCAR = ['Enviar orçamento', 'Cliente aprovou', 'Ficou pronto', 'Entregar'];
+
+  function exemplo() {
+    const ha = d => Date.now() - d * DIA;
+    const item = (tipo, desc, qtd, valor) => ({ tipo, desc, qtd, valor });
+    const os = (n, etapa, cliente, carro, placa, km, problema, entrada, itens, saida = null) =>
+      ({ n, etapa, cliente, zap: '37900000000', carro, placa, km, problema, entrada: ha(entrada), saida: saida === null ? null : ha(saida), itens });
+    return [
+      os(118, 0, 'João Prado', 'Gol 2014', 'ABC1D23', '98400', 'Barulho ao frear e puxa para a direita', 0, []),
+      os(117, 0, 'Marta Reis', 'Onix 2019', 'QRS4E56', '61200', 'Luz da injeção acesa', 1, []),
+      os(116, 1, 'Paulo Lima', 'Strada 2017', 'HJK7F89', '120300', 'Batida seca no buraco', 2, [item('Peça', 'Par de amortecedores dianteiros', 1, 620), item('Peça', 'Kit batente e coifa', 2, 85), item('Serviço', 'Troca dos amortecedores', 1, 220)]),
+      os(115, 1, 'Clínica Modelo', 'Fiorino 2020', 'TUV2G34', '87650', 'Revisão para viagem', 3, [item('Peça', 'Óleo 5W30 e filtro', 1, 210), item('Serviço', 'Revisão completa', 1, 180)]),
+      os(114, 2, 'Rita Campos', 'HB20 2016', 'MNP5H67', '105900', 'Esquentando no trânsito', 4, [item('Peça', 'Válvula termostática', 1, 145), item('Peça', 'Aditivo do radiador', 3, 32), item('Serviço', 'Troca e limpeza do sistema', 1, 190)]),
+      os(113, 3, 'Davi Melo', 'Palio 2012', 'DEF8J90', '143000', 'Pedal de freio baixo', 5, [item('Peça', 'Jogo de pastilhas', 1, 130), item('Peça', 'Fluido de freio', 1, 38), item('Serviço', 'Troca e sangria', 1, 140)]),
+      os(112, 4, 'Lúcia Braz', 'Uno 2010', 'GHI3K21', '167800', 'Difícil de ligar de manhã', 9, [item('Peça', 'Bateria 60 Ah', 1, 420), item('Serviço', 'Teste e instalação', 1, 40)], 8),
+      os(111, 4, 'Caio Dias', 'Corolla 2018', 'JKL6M54', '74500', 'Troca de óleo', 12, [item('Peça', 'Óleo 0W20 e filtro', 1, 290), item('Serviço', 'Troca de óleo', 1, 60)], 12)
+    ];
+  }
+
+  // localStorage guarda texto no navegador. O try evita erro se ele estiver bloqueado.
+  function carregar() {
+    try { return JSON.parse(localStorage.getItem(CHAVE)) ?? exemplo(); } catch { return exemplo(); }
+  }
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(ordens)); } catch { /* segue sem salvar */ }
+  }
+
+  let ordens = carregar();
+  let aba = 'patio';
+  let atual = null; // cópia da ordem que está aberta na janela
+
+  /* ========== 3. CONTAS ========== */
+  const somar = (o, tipo) => o.itens.filter(i => !tipo || i.tipo === tipo).reduce((s, i) => s + i.qtd * i.valor, 0);
+  const dias = o => {
+    const d = Math.floor((new Date().setHours(0, 0, 0, 0) - new Date(o.entrada).setHours(0, 0, 0, 0)) / DIA);
+    return d <= 0 ? 'Entrou hoje' : d === 1 ? 'Há 1 dia' : `Há ${d} dias`;
+  };
+
+  /* ========== 4. DESENHAR A TELA ========== */
+  const placa = p => `<span class="placa"><i>BRASIL</i><span>${esc(p || 'SEM PLACA')}</span></span>`;
+
+  function cartao(o) {
+    return `<article class="os">
+      <div class="cima">${placa(o.placa)}<span class="dias">${dias(o)}</span></div>
+      <div><h3>${esc(o.carro)}</h3><p>${esc(o.cliente)}, OS ${o.n}</p></div>
+      <p>${esc(o.problema)}</p>
+      <div class="pe"><span>${o.itens.length ? reais(somar(o)) : 'Sem orçamento'}</span></div>
+      <div class="acoes"><button class="b claro" type="button" data-abrir="${o.n}">Abrir</button>
+      <button class="b" type="button" data-avancar="${o.n}">${AVANCAR[o.etapa]}</button></div>
+    </article>`;
+  }
+
+  function desenhar() {
+    const termo = $('busca').value.trim().toLowerCase();
+    const bate = o => [o.placa, o.carro, o.cliente, o.n].join(' ').toLowerCase().includes(termo);
+    const visiveis = ordens.filter(bate);
+    const dentro = ordens.filter(o => o.etapa < 4);
+    const prontos = dentro.filter(o => o.etapa === 3);
+    const parados = dentro.filter(o => o.etapa === 1);
+
+    $('resumo').innerHTML = `<b>${dentro.length}</b> ${dentro.length === 1 ? 'carro' : 'carros'} na oficina. `
+      + `<b>${reais(parados.reduce((s, o) => s + somar(o), 0))}</b> esperando aprovação e `
+      + `<b>${reais(prontos.reduce((s, o) => s + somar(o), 0))}</b> para receber na entrega.`;
+    $('aba-patio').setAttribute('aria-pressed', aba === 'patio');
+    $('aba-hist').setAttribute('aria-pressed', aba === 'hist');
+
+    if (aba === 'patio') {
+      $('tela').innerHTML = `<div class="quadro">${ETAPAS.slice(0, 4).map((nome, i) => {
+        const lista = visiveis.filter(o => o.etapa === i).sort((a, b) => a.entrada - b.entrada); // mais antigo primeiro
+        return `<section class="col"><header><h2>${nome}</h2><span>${lista.length}</span></header>
+          ${lista.map(cartao).join('') || '<p class="vazio">Nenhum carro aqui.</p>'}</section>`;
+      }).join('')}</div>`;
+    } else {
+      const feitas = visiveis.filter(o => o.etapa === 4).sort((a, b) => b.saida - a.saida);
+      $('tela').innerHTML = `<div class="hist"><table><thead><tr><th>Entrega</th><th>Carro</th><th>Cliente</th><th>Total</th></tr></thead><tbody>
+        ${feitas.map(o => `<tr><td>${new Date(o.saida).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</td>
+          <td><button type="button" data-abrir="${o.n}"><u>${esc(o.carro)}</u></button></td><td>${esc(o.cliente)}</td><td>${reais(somar(o))}</td></tr>`).join('')
+          || '<tr><td colspan="4">Nenhuma entrega encontrada.</td></tr>'}
+        </tbody><tfoot><tr><th colspan="3">Total da lista</th><th>${reais(feitas.reduce((s, o) => s + somar(o), 0))}</th></tr></tfoot></table></div>`;
+    }
+  }
+
+  /* ========== 5. JANELA DA ORDEM ========== */
+  function abrir(o) {
+    atual = structuredClone(o); // edita uma cópia: fechar sem salvar não estraga nada
+    $('tit').textContent = ordens.some(x => x.n === o.n) ? `Ordem ${o.n}` : `Nova ordem ${o.n}`;
+    $('apagar').hidden = !ordens.some(x => x.n === o.n);
+    $('apagar').textContent = 'Excluir';
+    $('erro').hidden = true;
+    for (const c of ['cliente', 'zap', 'carro', 'placa', 'km', 'problema']) $('f-' + c).value = o[c];
+    $('f-status').innerHTML = ETAPAS.map((e, i) => `<option value="${i}">${e}</option>`).join('');
+    $('f-status').value = o.etapa;
+    desenharItens();
+    if (!$('janela').open) $('janela').showModal();
+  }
+
+  function desenharItens() {
+    $('itens').innerHTML = atual.itens.map((i, k) => `<div class="it" data-k="${k}">
+      <select aria-label="Tipo" id="t${k}"><option${i.tipo === 'Peça' ? ' selected' : ''}>Peça</option><option${i.tipo === 'Serviço' ? ' selected' : ''}>Serviço</option></select>
+      <input class="d" id="d${k}" aria-label="Descrição" placeholder="Descrição" value="${esc(i.desc)}">
+      <input id="q${k}" aria-label="Quantidade" type="number" min="1" step="1" value="${i.qtd}">
+      <input id="v${k}" aria-label="Valor de cada" type="number" min="0" step="0.01" value="${i.valor}">
+      <button type="button" data-tirar="${k}" aria-label="Tirar ${esc(i.desc || 'item')}">×</button></div>`).join('')
+      || '<p class="vazio">Nenhum item ainda.</p>';
+    recalcular();
+  }
+
+  // Passa o que está digitado na janela para a variável "atual"
+  function ler() {
+    for (const c of ['cliente', 'zap', 'carro', 'placa', 'km', 'problema']) atual[c] = $('f-' + c).value.trim();
+    atual.placa = atual.placa.toUpperCase();
+    atual.etapa = Number($('f-status').value);
+    atual.itens = atual.itens.map((_, k) => ({
+      tipo: $('t' + k).value, desc: $('d' + k).value.trim(),
+      qtd: Math.max(0, Number($('q' + k).value) || 0), valor: Math.max(0, Number($('v' + k).value) || 0)
+    }));
+  }
+
+  function mensagem(o) {
+    const oi = `Oi, ${o.cliente.split(' ')[0]}! Aqui é da Oficina Modelo.`;
+    const carro = `${o.carro}${o.placa ? ` (${o.placa})` : ''}`;
+    const lista = o.itens.map(i => `${i.qtd}x ${i.desc}: ${reais(i.qtd * i.valor)}`).join('\n');
+    return [
+      `${oi} O ${carro} já está com a gente. Avisamos assim que terminar a avaliação.`,
+      `${oi} O orçamento do ${carro} ficou assim:\n\n${lista}\n\nTotal: ${reais(somar(o))}\n\nPodemos fazer?`,
+      `${oi} O ${carro} já está em serviço. Avisamos quando ficar pronto.`,
+      `${oi} O ${carro} está pronto para buscar. Total: ${reais(somar(o))}.`,
+      `${oi} Obrigado pela confiança. Qualquer coisa no ${carro}, é só chamar.`
+    ][o.etapa];
+  }
+
+  function recalcular() {
+    ler();
+    $('parciais').textContent = `Peças ${reais(somar(atual, 'Peça'))} e serviços ${reais(somar(atual, 'Serviço'))}`;
+    $('total').textContent = reais(somar(atual));
+    const numero = atual.zap.replace(/\D/g, ''); // tira tudo que não é número
+    $('avisar').hidden = numero.length < 10 || !atual.cliente;
+    $('avisar').href = `https://wa.me/55${numero}?text=${encodeURIComponent(mensagem(atual))}`;
+  }
+
+  /* ========== 6. AÇÕES DOS BOTÕES ========== */
+  function mudarEtapa(o, etapa) {
+    o.etapa = etapa;
+    o.saida = etapa === 4 ? (o.saida ?? Date.now()) : null;
+  }
+
+  $('tela').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const o = ordens.find(x => x.n === Number(b.dataset.abrir ?? b.dataset.avancar));
+    if (b.dataset.abrir) return abrir(o);
+    // Regra: não dá para pedir aprovação sem orçamento
+    if (o.etapa === 0 && !o.itens.length) {
+      abrir(o);
+      $('erro').textContent = 'Monte o orçamento antes de enviar para o cliente.';
+      $('erro').hidden = false;
+      return;
+    }
+    mudarEtapa(o, o.etapa + 1);
+    salvar();
+    desenhar();
+  });
+
+  $('form').addEventListener('input', () => { $('erro').hidden = true; recalcular(); });
+  $('mais').onclick = () => { ler(); atual.itens.push({ tipo: 'Peça', desc: '', qtd: 1, valor: 0 }); desenharItens(); $('d' + (atual.itens.length - 1)).focus(); };
+  $('itens').addEventListener('click', e => {
+    const k = e.target.closest('[data-tirar]')?.dataset.tirar;
+    if (k === undefined) return;
+    ler(); atual.itens.splice(Number(k), 1); desenharItens();
+  });
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault(); // não recarrega a página
+    ler();
+    const falta = !atual.cliente ? 'Falta o nome do cliente.' : !atual.carro ? 'Falta o carro.'
+      : atual.itens.some(i => !i.desc) ? 'Tem item do orçamento sem descrição.'
+      : atual.etapa === 1 && !atual.itens.length ? 'Monte o orçamento antes de esperar aprovação.' : '';
+    $('erro').textContent = falta;
+    $('erro').hidden = !falta;
+    if (falta) return;
+    mudarEtapa(atual, atual.etapa);
+    const k = ordens.findIndex(x => x.n === atual.n);
+    if (k >= 0) ordens[k] = atual; else ordens.push(atual);
+    salvar(); desenhar(); $('janela').close();
+  });
+
+  // Excluir pede um segundo toque, para ninguém apagar sem querer
+  $('apagar').onclick = e => {
+    if (e.target.textContent === 'Excluir') { e.target.textContent = 'Toque de novo para excluir'; return; }
+    ordens = ordens.filter(x => x.n !== atual.n);
+    salvar(); desenhar(); $('janela').close();
+  };
+
+  $('nova').onclick = () => abrir({ n: Math.max(100, ...ordens.map(o => o.n)) + 1, etapa: 0, cliente: '', zap: '', carro: '', placa: '', km: '', problema: '', entrada: Date.now(), saida: null, itens: [] });
+  $('fechar').onclick = () => $('janela').close();
+  $('busca').oninput = desenhar;
+  $('aba-patio').onclick = () => { aba = 'patio'; desenhar(); };
+  $('aba-hist').onclick = () => { aba = 'hist'; desenhar(); };
+  $('zerar').onclick = () => { ordens = exemplo(); salvar(); desenhar(); };
+
+  desenhar();
+}
+</script>
+</body>
+</html>

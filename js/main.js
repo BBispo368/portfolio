@@ -1,6 +1,7 @@
 (function () {
   const C = window.CONFIG;
-  const P = window.PROJECTS;
+  // Só os projetos visíveis: tudo na página (cards, filtros e contagens) parte desta lista
+  const P = window.PROJECTS.filter((p) => !p.oculto);
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const store = {
@@ -53,6 +54,7 @@
     $("#aboutText").innerHTML = t.about.text.map((p) => `<p>${esc(p)}</p>`).join("");
     $("#faqList").innerHTML = t.faq.items.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("");
     $("#steps").innerHTML = t.process.steps.map((s) => `<li><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`).join("");
+    renderModels();
     renderServices();
     renderStats();
     renderTimeline();
@@ -92,6 +94,23 @@
     }
   }
 
+  // Modelos: textos em i18n.js; o id de cada item monta os links e os caminhos das imagens
+  function renderModels() {
+    const t = T().models;
+    $("#models").innerHTML = t.items
+      .map((m) => {
+        const link = (folder, label, style) => `<a class="btn ${style}" href="${folder}/${m.id}/" target="_blank" rel="noopener" aria-label="${esc(label)}: ${esc(m.title)}">${esc(label)}</a>`;
+        return `<article>
+          <div><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><div class="actions">${link("modelos", t.openSite, "btn-accent")}${link("sistemas", t.openSystem, "btn-quiet")}</div></div>
+          <div class="model-shots">
+            <img src="img/${m.id}-sistema.jpg" width="1200" height="760" alt="${esc(m.altSystem)}" loading="lazy" />
+            <img src="img/${m.id}-site.jpg" width="390" height="800" alt="${esc(m.altSite)}" loading="lazy" />
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
   // Tipos de trabalho, cada um com projetos de exemplo que abrem o painel
   function renderServices() {
     const t = T().services;
@@ -116,7 +135,6 @@
       projects: P.length,
       internal: P.filter((p) => p.kind === "internal").length,
       clients: P.filter((p) => p.kind === "client").length,
-      tools: techs.length,
     };
     $("#stats").innerHTML = Object.keys(s)
       .map((k) => `<div><dt>${values[k]}</dt><dd>${esc(s[k])}</dd></div>`)
@@ -152,12 +170,10 @@
     $("#footerContact").innerHTML = items.map(([name, , , href]) => `<li><a href="${esc(href)}"${external(href)}>${esc(name)}</a></li>`).join("");
   }
 
-  // ───────── Ferramentas: as principais (js/tools.js) com ícone por área; das demais, só as usadas em 2+ projetos
+  // ───────── Ferramentas: as principais (js/tools.js) com ícone, por área
   const techCount = {};
   P.forEach((p) => p.stack.forEach((t) => (techCount[t] = (techCount[t] || 0) + 1)));
-  const techs = Object.entries(techCount).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const featured = window.TOOLS.filter((x) => techCount[x.name]).sort((a, b) => techCount[b.name] - techCount[a.name]);
-  const others = techs.filter(([t, n]) => n > 1 && !featured.some((x) => x.name === t));
   function renderTools() {
     const t = T().stack;
     const count = (n) => esc(fill(n === 1 ? t.project : t.projects, { n })).replace(/ (.+)/, '<span class="unit"> $1</span>');
@@ -170,9 +186,6 @@
           .join("")}</ul></div>`;
       })
       .join("");
-    const rest = techs.length - featured.length - others.length;
-    $("#toolsMore").innerHTML =
-      `<strong>${esc(t.also)}</strong> ${esc(others.map(([x]) => x).join(", "))}` + (rest ? ` ${esc(fill(t.more, { n: rest }))}` : "");
   }
 
   // ───────── Filtros

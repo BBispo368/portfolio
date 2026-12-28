@@ -1,6 +1,7 @@
 // Fonte única dos projetos do portfólio.
 // Campos: id, kind (client|internal|personal|study|product), title, category (chave de CATEGORIES), summary, description, features[], stack[],
 //         highlight (aparece primeiro), links { repo, demo }, images[] (prints; o 1º vira capa), shotsRecreated (telas recriadas), icon (emoji),
+//         oculto (true tira o projeto do site e de todas as contagens, sem apagar os dados),
 //         caseStudy { problem, solution, result, learned } (opcional; cada campo vazio fica oculto, e a tradução vai em projects.en.js)
 window.CATEGORIES = {
   web: "Web: clientes e pessoais",
@@ -349,6 +350,7 @@ window.PROJECTS = [
   // ───────────────────────── Desktop & Automação
   {
     id: "autosale",
+    oculto: true,
     images: ["assets/img/projects/autosale-1.jpg", "assets/img/projects/autosale-2.jpg", "assets/img/projects/autosale-3.jpg"],
     kind: "product",
     title: "AutoSale Desktop",

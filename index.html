@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Breno Bispo · Desenvolvedor full stack e de automação</title>
-  <meta name="description" content="Sistemas web, apps Android e automações sob medida para empresas e clientes." />
-  <meta property="og:title" content="Breno Bispo · Desenvolvedor full stack e de automação" />
+  <title>BBispo Tech · Sites, sistemas e automações | Breno Bispo</title>
+  <meta name="description" content="BBispo Tech: sites, sistemas web, apps Android e automações sob medida para pequenas empresas. Desenvolvidos por Breno Bispo." />
+  <meta property="og:title" content="BBispo Tech · Sites, sistemas e automações | Breno Bispo" />
   <meta property="og:description" content="Sistemas, apps e automações que tiram empresas da planilha e do papel." />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BBispo Tech" />
   <meta property="og:url" content="https://bbispotech.com.br/" />
   <meta property="og:image" content="https://bbispotech.com.br/assets/img/og.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -19,6 +20,50 @@
   <link rel="alternate" hreflang="pt-BR" href="https://bbispotech.com.br/?lang=pt" />
   <link rel="alternate" hreflang="en" href="https://bbispotech.com.br/?lang=en" />
   <link rel="alternate" hreflang="x-default" href="https://bbispotech.com.br/" />
+  <!-- Dados para o Google: nome da marca, site e perfis -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://bbispotech.com.br/#site",
+        "name": "BBispo Tech",
+        "alternateName": [
+          "B.Bispo Tech",
+          "bbispotech"
+        ],
+        "url": "https://bbispotech.com.br/",
+        "publisher": {
+          "@id": "https://bbispotech.com.br/#empresa"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://bbispotech.com.br/#empresa",
+        "name": "BBispo Tech",
+        "alternateName": [
+          "B.Bispo Tech",
+          "bbispotech"
+        ],
+        "url": "https://bbispotech.com.br/",
+        "description": "BBispo Tech: sites, sistemas web, apps Android e automações sob medida para pequenas empresas. Desenvolvidos por Breno Bispo.",
+        "email": "bbispotech@gmail.com",
+        "founder": {
+          "@type": "Person",
+          "name": "Breno Bispo",
+          "sameAs": [
+            "https://www.linkedin.com/in/breno-bispo-5745411a8",
+            "https://github.com/BBispo368"
+          ]
+        },
+        "sameAs": [
+          "https://www.instagram.com/bbispotech/"
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23b8f23a'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%230b1424' font-family='Arial' font-weight='800'>BB</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -35,6 +80,7 @@
     <div class="wrap nav-inner">
       <a href="#top" class="mark" aria-label="Breno Bispo">BB</a>
       <nav class="links">
+        <a href="#modelos" data-i18n="nav.models"></a>
         <a href="#projetos" data-i18n="nav.work"></a>
         <a href="#processo" data-i18n="nav.process"></a>
         <a href="#sobre" data-i18n="nav.about"></a>
@@ -61,7 +107,7 @@
           <p class="statement" data-i18n="hero.statement"></p>
           <div class="actions">
             <a class="btn btn-accent" href="#contato" data-i18n="hero.ctaContact"></a>
-            <a class="btn btn-quiet" href="#projetos" data-i18n="hero.ctaWork"></a>
+            <a class="btn btn-quiet" href="#modelos" data-i18n="hero.ctaModels"></a>
             <a class="btn btn-quiet" id="heroCv" download hidden></a>
           </div>
         </div>
@@ -70,6 +116,14 @@
           <figcaption><span><span class="live" aria-hidden="true"></span><span data-i18n="hero.status"></span></span><span class="muted" data-bind="location"></span></figcaption>
         </figure>
       </div>
+    </section>
+
+    <section class="wrap section" id="modelos">
+      <div class="section-head">
+        <h2 data-i18n="models.title"></h2>
+        <p class="lede" data-i18n="models.intro"></p>
+      </div>
+      <div class="models" id="models"></div>
     </section>
 
     <section class="wrap section" id="projetos">
@@ -111,7 +165,6 @@
         <p class="lede" data-i18n="stack.intro"></p>
       </div>
       <div class="tools" id="tools"></div>
-      <p class="tools-more" id="toolsMore"></p>
     </section>
 
     <section class="wrap section two-col" id="sobre">
@@ -139,7 +192,7 @@
 
   <footer class="wrap footer">
     <div>
-      <strong data-bind="name"></strong>
+      <strong>BBispo Tech</strong>
       <span data-i18n="hero.role"></span>
     </div>
     <nav aria-labelledby="footerNav">
@@ -177,5 +230,6 @@
   <script src="js/projects.en.js"></script>
   <script src="js/tools.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/analytics.js"></script>
 </body>
 </html>
