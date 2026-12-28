@@ -1,7 +1,7 @@
 // Google Analytics: conta as visitas e os cliques nos contatos.
 // Só funciona no site publicado, para os testes no computador não entrarem nos números.
 (function () {
-  const ID = "G-RKGRE2NKXZ";
+  const ID = "G-519Z8S4NFK";
   if (!["bbispotech.com.br", "bbispotech.web.app"].includes(location.hostname)) return;
 
   window.dataLayer = window.dataLayer || [];
