@@ -9,9 +9,10 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
   };
 
-  // Idioma: ?lang= na URL > escolha salva > idioma do navegador
+  // Idioma: ?lang= na URL > escolha salva > português.
+  // Não usa o idioma do navegador: o robô do Google navega em inglês e leria a página inicial em inglês.
   const urlLang = new URLSearchParams(location.search).get("lang");
-  let lang = ["pt", "en"].includes(urlLang) ? urlLang : store.get("lang") || (/^pt/i.test(navigator.language) ? "pt" : "en");
+  let lang = ["pt", "en"].includes(urlLang) ? urlLang : store.get("lang") || "pt";
   if (!window.I18N[lang]) lang = "pt";
 
   const T = () => window.I18N[lang];
@@ -45,8 +46,9 @@
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     document.title = t.meta.title;
     document.querySelector('meta[name="description"]').content = t.meta.description;
+    // Endereço oficial: português na raiz do site, inglês em ?lang=en
     const canonical = document.querySelector('link[rel="canonical"]');
-    canonical.href = `${canonical.href.split("?")[0]}?lang=${lang}`;
+    canonical.href = canonical.href.split("?")[0] + (lang === "en" ? "?lang=en" : "");
     document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = get(el.dataset.i18n) || ""));
     document.querySelectorAll("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", get(el.dataset.i18nAria)));
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
