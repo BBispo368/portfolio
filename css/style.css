@@ -95,7 +95,8 @@ button.btn { cursor: pointer; }
 .name span + span { margin-top: 0.02em; padding: 0 0.13em 0.12em 0.09em; background: var(--accent); color: var(--on-accent); animation: reveal 0.5s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
 @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .hero-copy { margin-top: 28px; }
-.role { color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+/* É o h1 da página; mantém o tamanho de texto comum, porque o destaque visual é o nome */
+.role { color: var(--muted); font-size: inherit; font-weight: 500; line-height: inherit; letter-spacing: normal; margin-bottom: 10px; }
 .statement { max-width: 30ch; font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .actions[hidden], .btn[hidden] { display: none; }
