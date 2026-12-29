@@ -2,18 +2,18 @@
 
 Portfólio de **Breno Bispo**, desenvolvedor full stack e de automação. Reúne 26 projetos entre sistemas internos para empresas, sites para clientes, apps Android e automações, com versões em português e inglês.
 
-**[Ver o site →](https://bbispotech.web.app/)**
+**[Ver o site →](https://bbispotech.com.br/)**
 
 ![Prévia do portfólio](assets/img/og.jpg)
 
 ## Destaques
 
-- **Bilíngue:** português e inglês, escolhidos pela URL (`?lang=pt` ou `?lang=en`), pela última escolha do visitante ou pelo idioma do navegador.
+- **Bilíngue:** português e inglês, escolhidos pela URL (`?lang=pt` ou `?lang=en`) ou pela última escolha do visitante. O padrão é português.
 - **Projetos navegáveis:** grade com filtros por categoria e um painel de detalhes com galeria de telas. Cada projeto tem um link direto, como `?projeto=crm-vendas`.
 - **Tema claro e escuro**, com a escolha salva no navegador.
 - **Interação cuidada:** resposta imediata ao toque, painel que abre a partir do card clicado e respeito à preferência do sistema por menos movimento (`prefers-reduced-motion`).
 - **Sem dependências nem build:** HTML, CSS e JavaScript puros, prontos para qualquer hospedagem estática.
-- **SEO básico:** Open Graph, `canonical`, `hreflang` e `sitemap.xml`.
+- **SEO básico:** textos em português direto no HTML, Open Graph, `canonical`, `hreflang` e `sitemap.xml`.
 
 > Projetos feitos para empresas e clientes aparecem sem nomes, dados ou código proprietário. As capturas de tela usam dados fictícios.
 
@@ -55,6 +55,7 @@ E acesse `http://localhost:8080`.
 │   ├── tools.js        Ferramentas exibidas com ícone, agrupadas por área
 │   └── main.js         Renderização, filtros, painel, idioma e tema
 ├── assets/img/         Foto, imagem de compartilhamento e telas dos projetos
+├── scripts/gerar-html.js  Grava os textos em português no index.html
 ├── sitemap.xml
 └── robots.txt
 ```
@@ -78,7 +79,13 @@ Os números da seção "Sobre" e a lista de ferramentas são calculados a partir
 
 ## Publicação
 
-O site é publicado no Firebase Hosting, no projeto `bbispotech`. O envio é manual, a partir da raiz do repositório:
+O site é publicado no Firebase Hosting, no projeto `bbispotech`. Antes de publicar uma mudança em `js/`, atualize os textos gravados no `index.html` (precisa do Node.js, sem instalar pacotes):
+
+```bash
+node scripts/gerar-html.js
+```
+
+O envio é manual, a partir da raiz do repositório:
 
 ```bash
 firebase deploy --only hosting
@@ -96,6 +103,6 @@ O `firebase.json` define o que fica fora da publicação. Para publicar uma cóp
 
 ## Contato
 
-- **Site:** [bbispotech.web.app](https://bbispotech.web.app/)
+- **Site:** [bbispotech.com.br](https://bbispotech.com.br/)
 - **LinkedIn:** [breno-bispo-5745411a8](https://www.linkedin.com/in/breno-bispo-5745411a8)
 - **GitHub:** [@BBispo368](https://github.com/BBispo368)

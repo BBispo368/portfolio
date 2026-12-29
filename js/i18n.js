@@ -8,6 +8,7 @@ window.I18N = {
     },
     nav: { models: "Modelos", work: "Projetos", process: "Como trabalho", about: "Sobre", contact: "Contato", theme: "Alternar tema claro/escuro", lang: "Idioma", skip: "Ir para os projetos" },
     hero: {
+      headline: "BBispo Tech: sites, sistemas e automações para pequenas empresas",
       role: "Desenvolvedor full stack e de automação",
       statement: "Crio sistemas, apps e automações que tiram empresas da planilha e do papel.",
       status: "Disponível para novos projetos",
@@ -109,6 +110,7 @@ window.I18N = {
     },
     nav: { models: "Demos", work: "Work", process: "How I work", about: "About", contact: "Contact", theme: "Toggle light/dark theme", lang: "Language", skip: "Skip to projects" },
     hero: {
+      headline: "BBispo Tech: websites, systems and automations for small businesses",
       role: "Full stack and automation developer",
       statement: "I build systems, apps and automations that move companies off spreadsheets and paper.",
       status: "Available for new projects",

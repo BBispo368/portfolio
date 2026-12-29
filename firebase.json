@@ -13,6 +13,7 @@
       "**/*.log",
       "cv/**",
       "README.md",
+      "scripts/**",
       "assets/img/breno.png"
     ],
     "headers": [
